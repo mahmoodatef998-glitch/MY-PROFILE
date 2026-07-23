@@ -1,11 +1,7 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
-
-const COOKIE_NAME = "ma_admin_session";
-const SECRET = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "mahmoud-atef-portfolio-dev-secret-change-me"
-);
+import { COOKIE_NAME, AUTH_SECRET as SECRET } from "@/lib/auth-secret";
 
 export type SessionPayload = {
   userId: string;

@@ -30,6 +30,8 @@ No external database required. Content is stored in `data/content.json`.
 ```bash
 npm install
 cp .env.example .env
+# generate a real secret and put it in .env as AUTH_SECRET
+openssl rand -base64 32
 npm run dev
 ```
 
@@ -41,20 +43,47 @@ Open: [http://localhost:3000](http://localhost:3000)
 | --- | --- |
 | URL | `/admin/login` |
 | Email | `admin@mahmoudatef.com` |
-| Password | `admin123` |
+| Password | set your own — see below |
+
+There's no password-reset UI, so set/change the admin password from the terminal:
+
+```bash
+npm run admin:set-password -- "your-new-password"
+```
+
+This updates `data/content.json` directly. Commit that file afterwards so the new
+password ships with your next deploy.
 
 ---
 
-## Vercel environment variables
+## How to edit content (no database)
+
+This project intentionally has **no database**. All content lives in
+`data/content.json` and ships as part of the git repo / deployment.
+
+Workflow to update content (projects, services, blog posts, etc.):
+
+1. Run `npm run dev` locally and log into `/admin`.
+2. Make your edits — they're written straight to `data/content.json`.
+3. Commit and push `data/content.json`.
+4. Deploy (e.g. Vercel redeploys automatically on push).
+
+Editing content directly in a **deployed** environment (e.g. the live Vercel
+admin panel) will not persist — serverless filesystems are read-only /
+ephemeral there. Always edit locally, then commit + redeploy.
+
+---
+
+## Environment variables
 
 Only these are required:
 
 ```env
-AUTH_SECRET=your-long-random-secret
+AUTH_SECRET=your-long-random-secret   # required in production — generate with: openssl rand -base64 32
 NEXT_PUBLIC_SITE_URL=https://your-project.vercel.app
 ```
 
-No `DATABASE_URL` needed.
+The app refuses to start in production without a real `AUTH_SECRET`.
 
 ---
 
@@ -65,6 +94,7 @@ npm run dev
 npm run build
 npm run start
 npm run lint
+npm run admin:set-password -- "new-password"
 ```
 
 ---
@@ -72,11 +102,3 @@ npm run lint
 ## Site map
 
 `/`, `/about`, `/services`, `/projects`, `/case-studies`, `/tech-stack`, `/clients`, `/testimonials`, `/process`, `/blog`, `/contact`, `/admin`
-
----
-
-## Notes
-
-- Public site content ships inside `data/content.json`.
-- Admin edits persist locally. On Vercel, the filesystem is read-only so content edits may not persist after redeploy — use local CMS or connect a real DB later if you need production editing.
-- Change the default admin password before sharing the site publicly.

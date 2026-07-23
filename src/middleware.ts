@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
-
-const COOKIE_NAME = "ma_admin_session";
-const SECRET = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "mahmoud-atef-portfolio-dev-secret-change-me"
-);
+import { COOKIE_NAME, AUTH_SECRET as SECRET } from "@/lib/auth-secret";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
