@@ -15,14 +15,15 @@ export default async function TechStackPage() {
     orderBy: [{ category: "asc" }, { order: "asc" }],
   });
 
-  const byCategory = technologies.reduce<
-    Record<string, typeof technologies>
-  >((acc, tech) => {
-    const cat = tech.category || "General";
-    if (!acc[cat]) acc[cat] = [];
-    acc[cat].push(tech);
-    return acc;
-  }, {});
+  const byCategory = (technologies as Array<{ category?: string }>).reduce(
+    (acc: Record<string, typeof technologies>, tech) => {
+      const cat = tech.category || "General";
+      if (!acc[cat]) acc[cat] = [];
+      acc[cat].push(tech as (typeof technologies)[number]);
+      return acc;
+    },
+    {} as Record<string, typeof technologies>
+  );
 
   const categories = Object.keys(byCategory).sort();
 

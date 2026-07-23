@@ -40,7 +40,9 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const tags = parseJsonArray(post.tags);
-  const paragraphs = post.content.split("\n\n").filter(Boolean);
+  const paragraphs = String(post.content || "")
+    .split("\n\n")
+    .filter(Boolean);
 
   return (
     <>
@@ -58,8 +60,8 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
               <span className="text-accent">{post.category}</span>
               <span>·</span>
-              <time dateTime={post.publishedAt.toISOString()}>
-                {format(post.publishedAt, "MMMM d, yyyy")}
+              <time dateTime={new Date(post.publishedAt).toISOString()}>
+                {format(new Date(post.publishedAt), "MMMM d, yyyy")}
               </time>
             </div>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">

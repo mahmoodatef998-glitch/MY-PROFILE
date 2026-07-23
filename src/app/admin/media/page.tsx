@@ -16,7 +16,7 @@ export default async function MediaLibraryPage() {
       <MediaLibraryClient
         initialAssets={assets.map((asset) => ({
           ...asset,
-          createdAt: asset.createdAt.toISOString(),
+          createdAt: String(asset.createdAt),
         }))}
       />
     </div>

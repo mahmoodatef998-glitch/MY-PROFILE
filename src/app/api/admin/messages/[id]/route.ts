@@ -33,7 +33,7 @@ export async function PATCH(
   const { id } = await params;
   const message = await prisma.contactMessage.update({
     where: { id },
-    data: body as Parameters<typeof prisma.contactMessage.update>[0]["data"],
+    data: body as Record<string, unknown>,
   });
 
   return NextResponse.json(message);

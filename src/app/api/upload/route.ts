@@ -50,17 +50,32 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const uploadsDir = path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadsDir, { recursive: true });
-
+    const buffer = Buffer.from(await file.arrayBuffer());
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const filename = `${Date.now()}-${safeName}`;
-    const filepath = path.join(uploadsDir, filename);
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-    await writeFile(filepath, buffer);
+    let url = "";
 
-    const url = `/uploads/${filename}`;
+    // Prefer writing into public/uploads locally.
+    // On Vercel the filesystem is read-only, so fall back to a data URL for small files.
+    try {
+      const uploadsDir = path.join(process.cwd(), "public", "uploads");
+      await mkdir(uploadsDir, { recursive: true });
+      const filepath = path.join(uploadsDir, filename);
+      await writeFile(filepath, buffer);
+      url = `/uploads/${filename}`;
+    } catch {
+      if (buffer.length > 1.5 * 1024 * 1024) {
+        return NextResponse.json(
+          {
+            error:
+              "Uploads are limited on this host. Use an external image URL, or run the CMS locally.",
+          },
+          { status: 400 }
+        );
+      }
+      url = `data:${file.type};base64,${buffer.toString("base64")}`;
+    }
 
     const asset = await prisma.mediaAsset.create({
       data: {

@@ -59,12 +59,12 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
   );
 }
 
-export function ProjectGrid({ projects }: { projects: ProjectCardData[] }) {
+export function ProjectGrid({ projects }: { projects: ProjectCardData[] | Array<Record<string, unknown>> }) {
   return (
     <Stagger className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {projects.map((project) => (
-        <StaggerItem key={project.slug}>
-          <ProjectCard project={project} />
+        <StaggerItem key={String(project.slug)}>
+          <ProjectCard project={project as ProjectCardData} />
         </StaggerItem>
       ))}
     </Stagger>
