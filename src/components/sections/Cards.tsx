@@ -10,6 +10,7 @@ type ProjectCardData = {
   subtitle: string;
   coverImage: string;
   industry: string;
+  category?: string;
   technologies: string;
 };
 
@@ -19,7 +20,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group block overflow-hidden rounded-[1.75rem] border border-white/8 bg-card/70 transition duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_80px_rgba(37,99,235,0.18)]"
+      className="group block overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
@@ -30,6 +31,11 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
           sizes="(max-width: 768px) 100vw, 33vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+        {project.category ? (
+          <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-foreground shadow-sm backdrop-blur">
+            {project.category}
+          </span>
+        ) : null}
         <div className="absolute right-4 top-4 rounded-full bg-black/40 p-2 text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
           <ArrowUpRight className="h-4 w-4" />
         </div>
@@ -38,7 +44,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
           {project.industry}
         </p>
-        <h3 className="mt-2 text-xl font-semibold tracking-tight text-white">
+        <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
           {project.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -48,7 +54,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
           {tech.map((item) => (
             <span
               key={item}
-              className="rounded-full border border-white/8 bg-white/5 px-2.5 py-1 text-[11px] text-muted"
+              className="rounded-full border border-border bg-foreground/[0.03] px-2.5 py-1 text-[11px] text-muted"
             >
               {item}
             </span>
@@ -93,22 +99,22 @@ export function ServiceCard({
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
         Service
       </p>
-      <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white">
+      <h3 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
         {title}
       </h3>
-      <p className="mt-2 text-sm text-white/70">{subtitle}</p>
+      <p className="mt-2 text-sm text-foreground/70">{subtitle}</p>
       <p className="mt-4 text-sm leading-relaxed text-muted">{description}</p>
       <div className="mt-6 flex flex-wrap gap-2">
         {features.slice(0, 6).map((feature) => (
           <span
             key={feature}
-            className="rounded-full border border-white/8 bg-white/[0.03] px-2.5 py-1 text-[11px] text-muted"
+            className="rounded-full border border-border bg-foreground/[0.03] px-2.5 py-1 text-[11px] text-muted"
           >
             {feature}
           </span>
         ))}
       </div>
-      <div className="mt-auto flex items-center gap-2 pt-8 text-sm font-medium text-white">
+      <div className="mt-auto flex items-center gap-2 pt-8 text-sm font-medium text-foreground">
         Explore capability
         <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </div>
@@ -126,7 +132,7 @@ export function BrandStatement() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">
               Personal Brand
             </p>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
               I don&apos;t build websites.
               <br />
               <span className="gradient-text-brand">I build business systems.</span>

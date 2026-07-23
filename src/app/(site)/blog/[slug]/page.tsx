@@ -50,7 +50,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="container-page max-w-3xl">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-white"
+            className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
             All insights
@@ -64,7 +64,7 @@ export default async function BlogPostPage({ params }: Props) {
                 {format(new Date(post.publishedAt), "MMMM d, yyyy")}
               </time>
             </div>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
               {post.title}
             </h1>
             {post.excerpt ? (
@@ -75,7 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted"
+                    className="rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs text-muted"
                   >
                     {tag}
                   </span>
@@ -84,7 +84,7 @@ export default async function BlogPostPage({ params }: Props) {
             ) : null}
           </header>
 
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] border border-white/10">
+          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] border border-foreground/10">
             <Image
               src={post.coverImage || "/images/blog/transformation.svg"}
               alt={post.title}
@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: Props) {
             />
           </div>
 
-          <Reveal className="prose prose-invert mt-12 max-w-none">
+          <Reveal className="prose mt-12 max-w-none">
             <div className="space-y-6">
               {paragraphs.map((paragraph, i) => (
                 <p

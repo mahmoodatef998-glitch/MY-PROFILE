@@ -112,7 +112,7 @@ export default async function AboutPage() {
                 <p className="text-xs uppercase tracking-[0.18em] text-accent">
                   {settings.yearsExperience}+ Years Experience
                 </p>
-                <p className="mt-1 text-sm font-medium text-white">
+                <p className="mt-1 text-sm font-medium text-foreground">
                   {SITE.location}
                 </p>
               </div>
@@ -129,7 +129,7 @@ export default async function AboutPage() {
                 {SITE.roles.map((role) => (
                   <span
                     key={role}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-muted"
+                    className="rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1.5 text-xs text-muted"
                   >
                     {role}
                   </span>
@@ -152,7 +152,7 @@ export default async function AboutPage() {
               <StaggerItem key={value.id}>
                 <div className="glass h-full rounded-[1.75rem] p-7">
                   <Sparkles className="h-5 w-5 text-accent" />
-                  <h3 className="mt-4 text-xl font-semibold text-white">
+                  <h3 className="mt-4 text-xl font-semibold text-foreground">
                     {value.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -192,7 +192,7 @@ export default async function AboutPage() {
                         {item.startYear}
                         {item.endYear ? ` — ${item.endYear}` : ""}
                       </p>
-                      <h3 className="mt-2 text-lg font-semibold text-white">
+                      <h3 className="mt-2 text-lg font-semibold text-foreground">
                         {item.title}
                       </h3>
                       {item.organization ? (
@@ -236,7 +236,7 @@ export default async function AboutPage() {
                     </div>
                     <div className="p-5">
                       <Award className="h-4 w-4 text-accent" />
-                      <h3 className="mt-2 font-semibold text-white">
+                      <h3 className="mt-2 font-semibold text-foreground">
                         {cert.title}
                       </h3>
                       <p className="mt-1 text-sm text-muted">
@@ -269,14 +269,14 @@ export default async function AboutPage() {
                     {items.map((skill) => (
                       <div key={skill.id} className="glass rounded-2xl p-4">
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="text-sm font-medium text-white">
+                          <span className="text-sm font-medium text-foreground">
                             {skill.name}
                           </span>
                           <span className="text-xs text-muted">
                             {skill.level}%
                           </span>
                         </div>
-                        <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                        <div className="h-1.5 overflow-hidden rounded-full bg-foreground/10">
                           <div
                             className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
                             style={{ width: `${skill.level}%` }}

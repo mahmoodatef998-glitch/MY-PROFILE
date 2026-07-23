@@ -75,7 +75,7 @@ export default async function ContactPage() {
           <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
             <div className="space-y-8">
               <div className="glass rounded-[1.75rem] p-8">
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-foreground">
                   Direct channels
                 </h2>
                 <ul className="mt-6 space-y-4">
@@ -85,7 +85,7 @@ export default async function ContactPage() {
                         href={link.href}
                         target={link.external ? "_blank" : undefined}
                         rel={link.external ? "noopener noreferrer" : undefined}
-                        className="group flex items-center gap-4 rounded-xl border border-transparent p-2 transition hover:border-white/10 hover:bg-white/5"
+                        className="group flex items-center gap-4 rounded-xl border border-transparent p-2 transition hover:border-foreground/10 hover:bg-foreground/5"
                       >
                         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-accent">
                           <link.icon className="h-4 w-4" />
@@ -94,7 +94,7 @@ export default async function ContactPage() {
                           <p className="text-xs uppercase tracking-[0.16em] text-muted">
                             {link.label}
                           </p>
-                          <p className="text-sm font-medium text-white group-hover:text-accent">
+                          <p className="text-sm font-medium text-foreground group-hover:text-accent">
                             {link.value}
                           </p>
                         </div>
@@ -108,7 +108,7 @@ export default async function ContactPage() {
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                   <div>
-                    <h2 className="text-lg font-semibold text-white">Location</h2>
+                    <h2 className="text-lg font-semibold text-foreground">Location</h2>
                     <p className="mt-2 text-sm text-muted">{settings.location}</p>
                   </div>
                 </div>
@@ -129,7 +129,7 @@ export default async function ContactPage() {
           </div>
 
           {settings.mapEmbedUrl ? (
-            <div className="mt-16 overflow-hidden rounded-[1.75rem] border border-white/10">
+            <div className="mt-16 overflow-hidden rounded-[1.75rem] border border-foreground/10">
               <iframe
                 src={settings.mapEmbedUrl}
                 title="Office location map"

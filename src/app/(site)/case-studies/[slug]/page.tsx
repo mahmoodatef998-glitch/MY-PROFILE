@@ -57,7 +57,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
         <div className="container-page">
           <Link
             href="/case-studies"
-            className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-white"
+            className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
             All case studies
@@ -68,12 +68,12 @@ export default async function CaseStudyDetailPage({ params }: Props) {
               {study.industry}
               {study.clientName ? ` · ${study.clientName}` : ""}
             </p>
-            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
               {study.title}
             </h1>
           </div>
 
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] border border-white/10">
+          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] border border-foreground/10">
             <Image
               src={study.coverImage || "/images/projects/ata-crm.svg"}
               alt={study.title}
@@ -96,7 +96,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
               return (
                 <Reveal key={key} delay={index * 0.05}>
                   <div className="glass rounded-[1.75rem] p-8">
-                    <h2 className="text-xl font-semibold text-white">{label}</h2>
+                    <h2 className="text-xl font-semibold text-foreground">{label}</h2>
                     <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-muted sm:text-base">
                       {content}
                     </p>
@@ -113,7 +113,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                 {results.map((result) => (
                   <div
                     key={result}
-                    className="glass rounded-[1.75rem] p-6 text-sm leading-relaxed text-white/85"
+                    className="glass rounded-[1.75rem] p-6 text-sm leading-relaxed text-foreground/85"
                   >
                     {result}
                   </div>
@@ -129,7 +129,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                 {screenshots.map((src, i) => (
                   <div
                     key={src + i}
-                    className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-white/10"
+                    className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-foreground/10"
                   >
                     <Image
                       src={src}

@@ -6,12 +6,12 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-primary text-white shadow-[0_0_0_1px_rgba(37,99,235,0.4),0_10px_40px_rgba(37,99,235,0.25)] hover:bg-[#1d4ed8] hover:shadow-[0_0_0_1px_rgba(37,99,235,0.55),0_14px_48px_rgba(37,99,235,0.35)]",
+    "bg-primary text-white shadow-[0_0_0_1px_rgba(37,99,235,0.4),0_10px_40px_rgba(37,99,235,0.2)] hover:bg-[#1d4ed8] hover:shadow-[0_0_0_1px_rgba(37,99,235,0.55),0_14px_48px_rgba(37,99,235,0.28)]",
   secondary:
-    "bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20",
-  ghost: "bg-transparent text-muted hover:text-white hover:bg-white/5",
+    "bg-foreground/[0.04] text-foreground border border-border hover:bg-foreground/[0.07] hover:border-foreground/20",
+  ghost: "bg-transparent text-muted hover:text-foreground hover:bg-foreground/5",
   outline:
-    "bg-transparent text-white border border-primary/40 hover:border-primary hover:bg-primary/10",
+    "bg-transparent text-foreground border border-primary/40 hover:border-primary hover:bg-primary/[0.06]",
 };
 
 const sizes: Record<Size, string> = {
@@ -31,7 +31,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none",
+          "inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:hover:scale-100",
           variants[variant],
           sizes[size],
           className

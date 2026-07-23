@@ -47,7 +47,7 @@ export default async function TechStackPage() {
                   {byCategory[category].map((tech) => (
                     <StaggerItem key={tech.id}>
                       <div className="glass flex h-full flex-col rounded-[1.75rem] p-5 transition hover:border-primary/30">
-                        <p className="text-base font-semibold text-white">
+                        <p className="text-base font-semibold text-foreground">
                           {tech.name}
                         </p>
                         {tech.icon ? (

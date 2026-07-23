@@ -155,7 +155,7 @@ export default async function HomePage() {
                   <span className="text-3xl font-semibold text-primary/60">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-4 text-lg font-semibold text-white">
+                  <h3 className="mt-4 text-lg font-semibold text-foreground">
                     {step.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -168,7 +168,7 @@ export default async function HomePage() {
           <div className="mt-10 text-center">
             <Link
               href="/process"
-              className="inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-foreground"
             >
               See full process
               <ArrowUpRight className="h-4 w-4" />

@@ -16,6 +16,14 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://mahmoudatef.com",
 };
 
+export const PROJECT_CATEGORIES = [
+  "Website",
+  "CRM / ERP",
+  "Marketing Campaign",
+  "Automation",
+  "Branding",
+] as const;
+
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },

@@ -51,7 +51,7 @@ export function ContactForm() {
   if (state === "success") {
     return (
       <div className="glass rounded-[1.75rem] p-8 text-center">
-        <p className="text-lg font-semibold text-white">Message sent</p>
+        <p className="text-lg font-semibold text-foreground">Message sent</p>
         <p className="mt-2 text-sm text-muted">
           Thank you for reaching out. I&apos;ll get back to you within 1–2 business
           days.
@@ -79,7 +79,7 @@ export function ContactForm() {
             id="name"
             name="name"
             required
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-primary/50"
+            className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
             placeholder="Your name"
           />
         </div>
@@ -92,7 +92,7 @@ export function ContactForm() {
             name="email"
             type="email"
             required
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-primary/50"
+            className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
             placeholder="you@company.com"
           />
         </div>
@@ -103,7 +103,7 @@ export function ContactForm() {
           <input
             id="company"
             name="company"
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-primary/50"
+            className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
             placeholder="Company name"
           />
         </div>
@@ -115,7 +115,7 @@ export function ContactForm() {
             id="phone"
             name="phone"
             type="tel"
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-primary/50"
+            className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
             placeholder="+971 ..."
           />
         </div>
@@ -127,7 +127,7 @@ export function ContactForm() {
         <input
           id="subject"
           name="subject"
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-primary/50"
+          className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
           placeholder="Project inquiry"
         />
       </div>
@@ -140,13 +140,13 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-primary/50"
+          className="w-full resize-none rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
           placeholder="Tell me about your project, goals, and timeline..."
         />
       </div>
 
       {state === "error" && errorMessage ? (
-        <p className="text-sm text-red-400">{errorMessage}</p>
+        <p className="text-sm text-red-600">{errorMessage}</p>
       ) : null}
 
       <Button type="submit" size="lg" disabled={state === "submitting"}>

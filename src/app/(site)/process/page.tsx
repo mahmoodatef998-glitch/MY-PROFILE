@@ -33,11 +33,11 @@ export default async function ProcessPage() {
                   {index < steps.length - 1 ? (
                     <div className="absolute left-[1.65rem] top-14 h-[calc(100%-2rem)] w-px bg-gradient-to-b from-primary/40 to-transparent" />
                   ) : null}
-                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-card text-lg font-semibold text-white">
+                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-card text-lg font-semibold text-primary">
                     {String(index + 1).padStart(2, "0")}
                   </div>
                   <div className="glass flex-1 rounded-[1.75rem] p-6 sm:p-8">
-                    <h2 className="text-xl font-semibold text-white">
+                    <h2 className="text-xl font-semibold text-foreground">
                       {step.title}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">

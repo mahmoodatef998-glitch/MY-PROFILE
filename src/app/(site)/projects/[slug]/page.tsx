@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink, FileText } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -53,7 +53,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="container-page">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-white"
+            className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
             All projects
@@ -62,28 +62,36 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-                {project.industry}
+                {project.category || project.industry}
               </p>
-              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
                 {project.title}
               </h1>
               <p className="mt-4 text-lg text-muted">{project.subtitle}</p>
               <div className="mt-6 flex flex-wrap gap-3 text-sm text-muted">
                 {project.timeline ? (
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+                  <span className="rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1">
                     Timeline: {project.timeline}
                   </span>
                 ) : null}
                 {project.industry ? (
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+                  <span className="rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1">
                     {project.industry}
                   </span>
                 ) : null}
               </div>
+              {project.liveUrl ? (
+                <div className="mt-6">
+                  <ButtonLink href={project.liveUrl} external variant="outline">
+                    Visit live site
+                    <ExternalLink className="h-4 w-4" />
+                  </ButtonLink>
+                </div>
+              ) : null}
             </div>
           </div>
 
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] border border-white/10">
+          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[1.75rem] border border-foreground/10">
             <Image
               src={project.coverImage || "/images/projects/ata-crm.svg"}
               alt={project.title}
@@ -103,7 +111,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {project.problem ? (
               <Reveal>
                 <div className="glass rounded-[1.75rem] p-8">
-                  <h2 className="text-xl font-semibold text-white">The Problem</h2>
+                  <h2 className="text-xl font-semibold text-foreground">The Problem</h2>
                   <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                     {project.problem}
                   </p>
@@ -113,7 +121,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {project.solution ? (
               <Reveal delay={0.1}>
                 <div className="glass rounded-[1.75rem] p-8">
-                  <h2 className="text-xl font-semibold text-white">The Solution</h2>
+                  <h2 className="text-xl font-semibold text-foreground">The Solution</h2>
                   <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                     {project.solution}
                   </p>
@@ -137,7 +145,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 {features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-3 rounded-2xl border border-white/8 bg-white/[0.03] p-4 text-sm text-white/85"
+                    className="flex items-start gap-3 rounded-2xl border border-foreground/8 bg-foreground/[0.03] p-4 text-sm text-foreground/85"
                   >
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     {feature}
@@ -154,7 +162,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 {technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm text-white"
+                    className="rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm text-primary"
                   >
                     {tech}
                   </span>
@@ -170,7 +178,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 {results.map((result) => (
                   <div
                     key={result}
-                    className="glass rounded-[1.75rem] p-6 text-sm leading-relaxed text-white/85"
+                    className="glass rounded-[1.75rem] p-6 text-sm leading-relaxed text-foreground/85"
                   >
                     {result}
                   </div>
@@ -186,7 +194,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 {gallery.map((src, i) => (
                   <div
                     key={src + i}
-                    className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-white/10"
+                    className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-foreground/10"
                   >
                     <Image
                       src={src}
@@ -208,7 +216,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 {videos.map((src, i) => (
                   <div
                     key={src + i}
-                    className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-black"
+                    className="overflow-hidden rounded-[1.75rem] border border-foreground/10 bg-black"
                   >
                     <video
                       src={src}
@@ -234,7 +242,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                     href={src}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white transition hover:border-primary/40 hover:bg-primary/10"
+                    className="inline-flex items-center gap-2 rounded-2xl border border-foreground/10 bg-foreground/5 px-4 py-3 text-sm text-foreground transition hover:border-primary/40 hover:bg-primary/10"
                   >
                     <FileText className="h-4 w-4 text-accent" />
                     Document {i + 1}

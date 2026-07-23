@@ -40,10 +40,10 @@ export default async function ServicesPage() {
                         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
                           Service
                         </p>
-                        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                           {service.title}
                         </h2>
-                        <p className="mt-2 text-base text-white/70">
+                        <p className="mt-2 text-base text-foreground/70">
                           {service.subtitle}
                         </p>
                         <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
@@ -59,7 +59,7 @@ export default async function ServicesPage() {
                             {features.map((feature) => (
                               <li
                                 key={feature}
-                                className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5 text-sm text-white/85"
+                                className="flex items-center gap-2 rounded-xl border border-foreground/8 bg-foreground/[0.03] px-3 py-2.5 text-sm text-foreground/85"
                               >
                                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                                 {feature}

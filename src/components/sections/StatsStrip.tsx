@@ -7,7 +7,7 @@ export function StatsStrip({
   stats: { value: number; suffix?: string; label: string }[];
 }) {
   return (
-    <section className="relative border-y border-white/8 bg-secondary/40">
+    <section className="relative border-y border-border bg-foreground/[0.02]">
       <div className="container-wide py-10">
         <Reveal>
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-7">

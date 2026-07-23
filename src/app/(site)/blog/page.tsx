@@ -37,7 +37,7 @@ export default async function BlogPage() {
                 <StaggerItem key={post.id}>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="group block h-full overflow-hidden rounded-[1.75rem] border border-white/8 bg-card/70 transition duration-500 hover:-translate-y-1 hover:border-primary/40"
+                    className="group block h-full overflow-hidden rounded-[1.75rem] border border-foreground/8 bg-card/70 transition duration-500 hover:-translate-y-1 hover:border-primary/40"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <Image
@@ -57,7 +57,7 @@ export default async function BlogPage() {
                           {format(new Date(post.publishedAt), "MMM d, yyyy")}
                         </time>
                       </div>
-                      <h2 className="mt-3 text-lg font-semibold text-white group-hover:text-primary/90">
+                      <h2 className="mt-3 text-lg font-semibold text-foreground group-hover:text-primary/90">
                         {post.title}
                       </h2>
                       {post.excerpt ? (
@@ -70,14 +70,14 @@ export default async function BlogPage() {
                           {tags.slice(0, 3).map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-full border border-white/8 bg-white/5 px-2 py-0.5 text-[11px] text-muted"
+                              className="rounded-full border border-foreground/8 bg-foreground/5 px-2 py-0.5 text-[11px] text-muted"
                             >
                               {tag}
                             </span>
                           ))}
                         </div>
                       ) : null}
-                      <p className="mt-4 flex items-center gap-2 text-sm font-medium text-muted transition group-hover:text-white">
+                      <p className="mt-4 flex items-center gap-2 text-sm font-medium text-muted transition group-hover:text-foreground">
                         Read article
                         <ArrowUpRight className="h-4 w-4" />
                       </p>

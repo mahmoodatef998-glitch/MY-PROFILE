@@ -12,6 +12,7 @@ import {
   MediaUrlField,
 } from "@/components/admin/form-utils";
 import { slugify } from "@/lib/utils";
+import { PROJECT_CATEGORIES } from "@/lib/constants";
 
 type ProjectFormProps = {
   initial?: Record<string, unknown>;
@@ -23,6 +24,8 @@ export function ProjectForm({ initial, id }: ProjectFormProps) {
   const [slug, setSlug] = useState(String(initial?.slug ?? ""));
   const [subtitle, setSubtitle] = useState(String(initial?.subtitle ?? ""));
   const [coverImage, setCoverImage] = useState(String(initial?.coverImage ?? ""));
+  const [category, setCategory] = useState(String(initial?.category ?? "Website"));
+  const [liveUrl, setLiveUrl] = useState(String(initial?.liveUrl ?? ""));
   const [industry, setIndustry] = useState(String(initial?.industry ?? ""));
   const [timeline, setTimeline] = useState(String(initial?.timeline ?? ""));
   const [problem, setProblem] = useState(String(initial?.problem ?? ""));
@@ -45,6 +48,8 @@ export function ProjectForm({ initial, id }: ProjectFormProps) {
     slug: slug || slugify(title),
     subtitle,
     coverImage,
+    category,
+    liveUrl,
     industry,
     timeline,
     problem,
@@ -75,8 +80,37 @@ export function ProjectForm({ initial, id }: ProjectFormProps) {
             placeholder={slugify(title)}
           />
           <FormField label="Subtitle" name="subtitle" value={subtitle} onChange={setSubtitle} />
+          <div className="space-y-2">
+            <label htmlFor="category" className="block text-sm font-medium text-white/90">
+              Category
+            </label>
+            <select
+              id="category"
+              name="category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full rounded-xl border border-white/10 bg-[#0b1220] px-4 py-2.5 text-sm text-white outline-none transition focus:border-primary/60 focus:ring-2 focus:ring-primary/20"
+            >
+              {PROJECT_CATEGORIES.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            <p className="text-xs text-muted">
+              Used to filter the public /projects gallery (e.g. Website vs Marketing Campaign)
+            </p>
+          </div>
           <FormField label="Industry" name="industry" value={industry} onChange={setIndustry} />
           <FormField label="Timeline" name="timeline" value={timeline} onChange={setTimeline} />
+          <FormField
+            label="Live Site URL"
+            name="liveUrl"
+            value={liveUrl}
+            onChange={setLiveUrl}
+            placeholder="https://client-website.com"
+            hint="Shown as a 'Visit live site' button on the project page"
+          />
           <FormField label="Order" name="order" type="number" value={order} onChange={(v) => setOrder(Number(v))} />
         </div>
         <MediaUrlField

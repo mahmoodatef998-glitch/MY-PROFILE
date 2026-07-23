@@ -35,7 +35,7 @@ export function Counter({
 
   return (
     <div ref={ref} className="text-center sm:text-left">
-      <div className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      <div className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
         {current}
         {suffix}
       </div>

@@ -40,7 +40,7 @@ export default async function ClientsPage() {
                       className="object-contain"
                     />
                   </div>
-                  <h3 className="text-base font-semibold text-white">
+                  <h3 className="text-base font-semibold text-foreground">
                     {client.name}
                   </h3>
                   {client.industry ? (
@@ -53,7 +53,7 @@ export default async function ClientsPage() {
                       href={client.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1 text-xs text-accent transition hover:text-white"
+                      className="mt-4 inline-flex items-center gap-1 text-xs text-accent transition hover:text-foreground"
                     >
                       Visit website
                       <ExternalLink className="h-3 w-3" />

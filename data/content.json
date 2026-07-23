@@ -6,7 +6,7 @@
       "tagline": "Digital Transformation Consultant",
       "heroHeadline": "Building Powerful Digital Systems\nfor Modern Businesses.",
       "heroSubheadline": "I help companies increase sales, automate operations, and improve productivity through Websites, CRM Systems, ERP Solutions, and AI Automation.",
-      "aboutBio": "Mahmoud Atef is a Digital Transformation Consultant based in the United Arab Emirates, specializing in building complete business systems — not just websites.\n\nWith deep experience across operations, marketing, and technology, he partners with construction, manufacturing, medical, real estate, telecom, and corporate organizations to design digital ecosystems that scale.\n\nHis approach unifies corporate websites, CRM platforms, ERP solutions, AI automation, and performance marketing into one operating system for growth.",
+      "aboutBio": "Mahmoud Atef is a Digital Transformation Consultant based in the United Arab Emirates, specializing in building complete business systems \u2014 not just websites.\n\nWith deep experience across operations, marketing, and technology, he partners with construction, manufacturing, medical, real estate, telecom, and corporate organizations to design digital ecosystems that scale.\n\nHis approach unifies corporate websites, CRM platforms, ERP solutions, AI automation, and performance marketing into one operating system for growth.",
       "email": "hello@mahmoudatef.com",
       "phone": "+971 50 000 0000",
       "whatsapp": "+971500000000",
@@ -15,7 +15,7 @@
       "location": "United Arab Emirates",
       "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d462560.6828470225!2d54.89783195!3d25.0762805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e5084295162!2sDubai%20-%20United%20Arab%20Emirates!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s",
       "seoTitle": "Mahmoud Atef | Digital Transformation Consultant",
-      "seoDescription": "Premium digital transformation consulting — websites, CRM, ERP, AI automation, and marketing systems for modern businesses.",
+      "seoDescription": "Premium digital transformation consulting \u2014 websites, CRM, ERP, AI automation, and marketing systems for modern businesses.",
       "seoKeywords": "digital transformation, CRM, ERP, AI automation, UAE",
       "ogImage": "",
       "projectsCount": 48,
@@ -46,7 +46,7 @@
       "slug": "crm-development",
       "title": "CRM Development",
       "subtitle": "Sales systems that run your revenue engine",
-      "description": "Custom CRM platforms that manage leads, quotations, invoices, teams, commissions, and reporting — tailored to your operations.",
+      "description": "Custom CRM platforms that manage leads, quotations, invoices, teams, commissions, and reporting \u2014 tailored to your operations.",
       "icon": "Users",
       "features": "[\"Sales Pipeline\",\"Lead Management\",\"Quotation System\",\"Invoice System\",\"Task Management\",\"Attendance\",\"HR\",\"Commission System\",\"Reports\",\"Dashboard\",\"Role Permissions\"]",
       "order": 2,
@@ -116,7 +116,9 @@
       "published": true,
       "order": 1,
       "createdAt": "2026-07-23T07:58:54.949+00:00",
-      "updatedAt": "2026-07-23T08:01:14.985+00:00"
+      "updatedAt": "2026-07-23T08:01:14.985+00:00",
+      "category": "CRM / ERP",
+      "liveUrl": ""
     },
     {
       "id": "cmrx7zld40007i0jsyvvu0mh0",
@@ -139,7 +141,9 @@
       "published": true,
       "order": 2,
       "createdAt": "2026-07-23T07:58:54.952+00:00",
-      "updatedAt": "2026-07-23T08:01:14.988+00:00"
+      "updatedAt": "2026-07-23T08:01:14.988+00:00",
+      "category": "Website",
+      "liveUrl": ""
     },
     {
       "id": "cmrx7zld60008i0js29zd4yy7",
@@ -162,7 +166,9 @@
       "published": true,
       "order": 3,
       "createdAt": "2026-07-23T07:58:54.954+00:00",
-      "updatedAt": "2026-07-23T08:01:14.989+00:00"
+      "updatedAt": "2026-07-23T08:01:14.989+00:00",
+      "category": "Website",
+      "liveUrl": ""
     },
     {
       "id": "cmrx7zld70009i0jstcy9tm6o",
@@ -185,7 +191,9 @@
       "published": true,
       "order": 4,
       "createdAt": "2026-07-23T07:58:54.955+00:00",
-      "updatedAt": "2026-07-23T08:01:14.990+00:00"
+      "updatedAt": "2026-07-23T08:01:14.990+00:00",
+      "category": "CRM / ERP",
+      "liveUrl": ""
     },
     {
       "id": "cmrx7zld9000ai0js5p0ippzt",
@@ -208,7 +216,9 @@
       "published": true,
       "order": 5,
       "createdAt": "2026-07-23T07:58:54.957+00:00",
-      "updatedAt": "2026-07-23T08:01:14.991+00:00"
+      "updatedAt": "2026-07-23T08:01:14.991+00:00",
+      "category": "Website",
+      "liveUrl": ""
     },
     {
       "id": "cmrx7zldb000bi0jsfmj674ka",
@@ -231,7 +241,9 @@
       "published": true,
       "order": 6,
       "createdAt": "2026-07-23T07:58:54.959+00:00",
-      "updatedAt": "2026-07-23T08:01:14.994+00:00"
+      "updatedAt": "2026-07-23T08:01:14.994+00:00",
+      "category": "CRM / ERP",
+      "liveUrl": ""
     },
     {
       "id": "cmrx7zldc000ci0js1zwbb2pb",
@@ -254,7 +266,9 @@
       "published": true,
       "order": 7,
       "createdAt": "2026-07-23T07:58:54.960+00:00",
-      "updatedAt": "2026-07-23T08:01:14.995+00:00"
+      "updatedAt": "2026-07-23T08:01:14.995+00:00",
+      "category": "Automation",
+      "liveUrl": ""
     },
     {
       "id": "cmrx7zlde000di0js7cg9ttdg",
@@ -277,7 +291,9 @@
       "published": true,
       "order": 8,
       "createdAt": "2026-07-23T07:58:54.962+00:00",
-      "updatedAt": "2026-07-23T08:01:14.996+00:00"
+      "updatedAt": "2026-07-23T08:01:14.996+00:00",
+      "category": "CRM / ERP",
+      "liveUrl": ""
     },
     {
       "id": "cmrx7zlde000ei0js6qdezyey",
@@ -300,7 +316,9 @@
       "published": true,
       "order": 9,
       "createdAt": "2026-07-23T07:58:54.962+00:00",
-      "updatedAt": "2026-07-23T08:01:14.998+00:00"
+      "updatedAt": "2026-07-23T08:01:14.998+00:00",
+      "category": "Automation",
+      "liveUrl": ""
     },
     {
       "id": "cmrx7zldg000fi0jsk1k5c37o",
@@ -323,7 +341,9 @@
       "published": true,
       "order": 10,
       "createdAt": "2026-07-23T07:58:54.964+00:00",
-      "updatedAt": "2026-07-23T08:01:14.999+00:00"
+      "updatedAt": "2026-07-23T08:01:14.999+00:00",
+      "category": "CRM / ERP",
+      "liveUrl": ""
     }
   ],
   "CaseStudy": [
@@ -335,7 +355,7 @@
       "industry": "Corporate Services",
       "coverImage": "/images/projects/ata-crm.svg",
       "clientProblem": "Sales, quotations, commissions, and attendance were fragmented across tools, creating reporting delays and revenue leakage.",
-      "businessAnalysis": "We mapped the full revenue cycle — lead intake, qualification, quotation, closing, fulfillment handoff, and commission settlement — and identified process gaps that technology alone could not solve.",
+      "businessAnalysis": "We mapped the full revenue cycle \u2014 lead intake, qualification, quotation, closing, fulfillment handoff, and commission settlement \u2014 and identified process gaps that technology alone could not solve.",
       "solution": "Designed and launched a custom CRM ecosystem with role-based workflows, dashboards, and automation that mirrored the company's real operating model.",
       "implementation": "Discovery workshops, process redesign, UI/UX system design, iterative development, staff training, and phased rollout across departments.",
       "businessImpact": "Leadership gained real-time sales visibility. Teams moved faster with standardized quotations. Finance received reliable commission data.",
@@ -688,7 +708,7 @@
       "company": "ATA Group",
       "companyLogo": "/images/clients/client-1.svg",
       "clientPhoto": "/images/avatars/avatar-1.svg",
-      "review": "Mahmoud didn't deliver a website — he delivered a business operating system. Our sales, quotations, and team performance finally live in one place.",
+      "review": "Mahmoud didn't deliver a website \u2014 he delivered a business operating system. Our sales, quotations, and team performance finally live in one place.",
       "rating": 5,
       "order": 1,
       "published": true,
@@ -835,8 +855,8 @@
       "id": "cmrx7zled001oi0jselfaw1e1",
       "slug": "crm-as-a-growth-system",
       "title": "Why CRM Should Be Treated as a Growth System",
-      "excerpt": "A CRM is not a contact book — it is the operating system of revenue.",
-      "content": "Modern companies do not lose deals because they lack talent. They lose deals because the revenue process is fragmented.\n\nA well-designed CRM connects lead capture, qualification, quotation, closing, and after-sales into one measurable system.\n\nWhen leadership can see pipeline health in real time, teams move with clarity — and growth becomes operational, not accidental.",
+      "excerpt": "A CRM is not a contact book \u2014 it is the operating system of revenue.",
+      "content": "Modern companies do not lose deals because they lack talent. They lose deals because the revenue process is fragmented.\n\nA well-designed CRM connects lead capture, qualification, quotation, closing, and after-sales into one measurable system.\n\nWhen leadership can see pipeline health in real time, teams move with clarity \u2014 and growth becomes operational, not accidental.",
       "coverImage": "/images/blog/crm.svg",
       "category": "CRM",
       "tags": "[\"CRM\",\"Sales\",\"Operations\"]",
@@ -892,7 +912,7 @@
       "slug": "performance-marketing-systems",
       "title": "From Campaigns to Marketing Systems",
       "excerpt": "Campaigns create spikes. Systems create compounding demand.",
-      "content": "Paid ads can generate leads quickly, but without CRM integration, funnel design, and content architecture, spend becomes noise.\n\nThe winning model is a marketing system: acquisition, qualification, nurture, conversion, and retention — measured end to end.",
+      "content": "Paid ads can generate leads quickly, but without CRM integration, funnel design, and content architecture, spend becomes noise.\n\nThe winning model is a marketing system: acquisition, qualification, nurture, conversion, and retention \u2014 measured end to end.",
       "coverImage": "/images/blog/marketing.svg",
       "category": "Marketing",
       "tags": "[\"Marketing\",\"Funnels\",\"Lead Generation\"]",

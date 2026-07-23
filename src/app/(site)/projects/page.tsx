@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SectionHeading } from "@/components/motion/Reveal";
-import { ProjectGrid } from "@/components/sections/Cards";
+import { ProjectsExplorer } from "@/components/sections/ProjectsExplorer";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { prisma } from "@/lib/prisma";
 import { SITE } from "@/lib/constants";
@@ -26,7 +26,7 @@ export default async function ProjectsPage() {
             description="A selection of CRM platforms, ERP rollouts, corporate websites, and operational dashboards built for real businesses."
           />
           {projects.length > 0 ? (
-            <ProjectGrid projects={projects} />
+            <ProjectsExplorer projects={projects} />
           ) : (
             <p className="mt-12 text-center text-muted">
               Projects will be published soon.

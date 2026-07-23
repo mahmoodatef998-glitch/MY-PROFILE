@@ -25,7 +25,7 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || open
-          ? "border-b border-white/8 bg-[#020617]/80 backdrop-blur-xl"
+          ? "border-b border-border bg-white/80 backdrop-blur-xl"
           : "bg-transparent"
       )}
     >
@@ -38,7 +38,7 @@ export function Navbar() {
             <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">
               {SITE.brand}
             </span>
-            <span className="text-sm font-semibold tracking-tight text-white group-hover:text-white/90">
+            <span className="text-sm font-semibold tracking-tight text-foreground group-hover:text-foreground/85">
               {SITE.name}
             </span>
           </span>
@@ -57,8 +57,8 @@ export function Navbar() {
                 className={cn(
                   "rounded-xl px-3 py-2 text-sm transition-colors",
                   active
-                    ? "bg-white/5 text-white"
-                    : "text-muted hover:bg-white/5 hover:text-white"
+                    ? "bg-foreground/5 text-foreground"
+                    : "text-muted hover:bg-foreground/5 hover:text-foreground"
                 )}
               >
                 {link.label}
@@ -75,7 +75,7 @@ export function Navbar() {
         </div>
 
         <button
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white xl:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-foreground/5 text-foreground xl:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -84,14 +84,14 @@ export function Navbar() {
       </div>
 
       {open ? (
-        <div className="border-t border-white/8 bg-[#020617]/95 backdrop-blur-xl xl:hidden">
+        <div className="border-t border-border bg-white/95 backdrop-blur-xl xl:hidden">
           <div className="container-wide flex flex-col gap-1 py-4">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-sm text-muted hover:bg-white/5 hover:text-white"
+                className="rounded-xl px-3 py-3 text-sm text-muted hover:bg-foreground/5 hover:text-foreground"
               >
                 {link.label}
               </Link>

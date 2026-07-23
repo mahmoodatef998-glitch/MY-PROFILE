@@ -17,7 +17,7 @@ export function CtaBand({
     <section className="section-pad">
       <div className="container-page">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/25 bg-gradient-to-br from-primary/20 via-card to-secondary px-8 py-12 sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/25 bg-gradient-to-br from-primary/25 via-secondary to-[#020617] px-8 py-12 sm:px-12 sm:py-16">
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
             <div className="relative max-w-2xl">
               <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
