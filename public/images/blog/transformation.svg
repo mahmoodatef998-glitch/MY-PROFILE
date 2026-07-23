@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="r" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1200 200) rotate(90) scale(700 900)">
+      <stop stop-color="#06B6D4" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#020617"/>
+  <rect width="1600" height="1000" fill="url(#g)" opacity="0.55"/>
+  <rect width="1600" height="1000" fill="url(#r)"/>
+  <rect x="80" y="80" width="1440" height="840" rx="32" fill="#111827" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <circle cx="220" cy="220" r="8" fill="#2563EB"/>
+  <circle cx="250" cy="220" r="8" fill="#06B6D4"/>
+  <circle cx="280" cy="220" r="8" fill="#94A3B8"/>
+  <text x="120" y="420" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="64" font-weight="700">Transformation</text>
+  <text x="120" y="490" fill="#94A3B8" font-family="Arial, sans-serif" font-size="28">Insights by Mahmoud Atef</text>
+  <rect x="120" y="560" width="220" height="12" rx="6" fill="#2563EB"/>
+  <rect x="360" y="560" width="140" height="12" rx="6" fill="#06B6D4" fill-opacity="0.7"/>
+  <rect x="980" y="280" width="420" height="280" rx="24" fill="#0F172A" stroke="#2563EB" stroke-opacity="0.4"/>
+  <rect x="1010" y="320" width="160" height="18" rx="9" fill="#2563EB" fill-opacity="0.8"/>
+  <rect x="1010" y="360" width="360" height="10" rx="5" fill="#94A3B8" fill-opacity="0.35"/>
+  <rect x="1010" y="390" width="300" height="10" rx="5" fill="#94A3B8" fill-opacity="0.25"/>
+  <rect x="1010" y="430" width="120" height="80" rx="16" fill="#2563EB" fill-opacity="0.25"/>
+  <rect x="1150" y="430" width="120" height="80" rx="16" fill="#06B6D4" fill-opacity="0.2"/>
+  <rect x="1290" y="430" width="80" height="80" rx="16" fill="#FFFFFF" fill-opacity="0.08"/>
+</svg>
