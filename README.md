@@ -1,10 +1,8 @@
 # ATEF SYSTEMS — Mahmoud Atef Portfolio
 
-Premium digital transformation portfolio and admin CMS for **Mahmoud Atef**.
+Premium digital transformation portfolio + admin CMS for **Mahmoud Atef**.
 
-Company-profile brand experience for websites, CRM, ERP, AI automation, and marketing systems.
-
-**Live (after merge / correct Vercel branch):** connect Production Branch to `main`
+No external database required. Content is stored in `data/content.json`.
 
 ---
 
@@ -14,18 +12,16 @@ Company-profile brand experience for websites, CRM, ERP, AI automation, and mark
 | --- | --- |
 | **Name** | Mahmoud Atef |
 | **Brand** | ATEF SYSTEMS |
-| **Role** | Digital Transformation Consultant · Website & CRM Developer · ERP Solutions Consultant · Marketing Strategist |
+| **Role** | Digital Transformation Consultant |
 | **Location** | United Arab Emirates |
-| **Positioning** | I don't build websites. I build business systems. |
 
 ---
 
 ## Stack
 
-- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion
-- **Backend:** Next.js API Routes, Prisma 7, SQLite (local)
-- **Auth:** JWT admin sessions (`jose` + `bcryptjs`)
-- **CMS:** Full admin panel for content + media library
+- Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion
+- JSON content store (`data/content.json`) — works on Vercel without a database
+- JWT admin auth (`jose` + `bcryptjs`)
 
 ---
 
@@ -34,8 +30,6 @@ Company-profile brand experience for websites, CRM, ERP, AI automation, and mark
 ```bash
 npm install
 cp .env.example .env
-npx prisma migrate deploy
-npm run db:seed
 npm run dev
 ```
 
@@ -49,81 +43,40 @@ Open: [http://localhost:3000](http://localhost:3000)
 | Email | `admin@mahmoudatef.com` |
 | Password | `admin123` |
 
-Change the admin password before any public deployment.
-
 ---
 
-## Environment
+## Vercel environment variables
+
+Only these are required:
 
 ```env
-DATABASE_URL="file:./prisma/dev.db"
-AUTH_SECRET="change-me-in-production"
-NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+AUTH_SECRET=your-long-random-secret
+NEXT_PUBLIC_SITE_URL=https://your-project.vercel.app
 ```
+
+No `DATABASE_URL` needed.
 
 ---
 
 ## Scripts
 
 ```bash
-npm run dev          # local development
-npm run build        # production build
-npm run start        # production server
-npm run lint         # ESLint
-npm run db:seed      # seed demo content + admin user
-npm run db:migrate   # prisma migrate dev
-npm run db:generate  # prisma generate
+npm run dev
+npm run build
+npm run start
+npm run lint
 ```
 
 ---
 
 ## Site map
 
-| Route | Page |
-| --- | --- |
-| `/` | Home |
-| `/about` | About |
-| `/services` | Services |
-| `/projects` | Projects |
-| `/projects/[slug]` | Project details (gallery / videos / PDFs) |
-| `/case-studies` | Case studies |
-| `/tech-stack` | Tech stack |
-| `/clients` | Clients |
-| `/testimonials` | Testimonials |
-| `/process` | Process |
-| `/blog` | Insights |
-| `/contact` | Contact |
-| `/admin` | CMS dashboard |
+`/`, `/about`, `/services`, `/projects`, `/case-studies`, `/tech-stack`, `/clients`, `/testimonials`, `/process`, `/blog`, `/contact`, `/admin`
 
 ---
 
-## Deploy on Vercel
+## Notes
 
-1. Merge this project into **`main`** (Production Branch must be `main`).
-2. In Vercel → Project Settings → Environment Variables, add:
-   - `AUTH_SECRET`
-   - `NEXT_PUBLIC_SITE_URL` (your Vercel domain)
-   - `DATABASE_URL` (see note below)
-3. Redeploy.
-
-### Important database note
-
-SQLite + `better-sqlite3` works locally, but **is not reliable on Vercel Serverless**.
-
-For production on Vercel, use a hosted database (Neon / Supabase / Turso) and update Prisma accordingly.  
-Alternatively host on Railway / a VPS where the filesystem is persistent.
-
----
-
-## CMS capabilities
-
-- Projects, case studies, services, clients, testimonials, blog
-- Technologies, skills, experience, certificates
-- Media library: images, videos, PDF, Word, PowerPoint
-- Settings, SEO fields, contact messages, analytics placeholder
-
----
-
-## License
-
-Private portfolio project for Mahmoud Atef.
+- Public site content ships inside `data/content.json`.
+- Admin edits persist locally. On Vercel, the filesystem is read-only so content edits may not persist after redeploy — use local CMS or connect a real DB later if you need production editing.
+- Change the default admin password before sharing the site publicly.

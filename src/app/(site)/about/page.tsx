@@ -53,8 +53,8 @@ export default async function AboutPage() {
   ]);
 
   const values =
-    experiences.filter((e) => e.type === "value").length > 0
-      ? experiences.filter((e) => e.type === "value")
+    experiences.filter((e: { type?: string }) => e.type === "value").length > 0
+      ? experiences.filter((e: { type?: string }) => e.type === "value")
       : DEFAULT_VALUES.map((v, i) => ({
           id: `default-${i}`,
           title: v.title,
@@ -70,21 +70,22 @@ export default async function AboutPage() {
         }));
 
   const timeline = experiences.filter(
-    (e) => e.type === "experience" || e.type === "education"
+    (e: { type?: string }) => e.type === "experience" || e.type === "education"
   );
 
   const bio =
     settings.aboutBio ||
     `${SITE.name} is a ${SITE.title} based in ${SITE.location}, specializing in building complete business systems — not just websites. With deep experience across operations, marketing, and technology, he partners with organizations to design digital ecosystems that scale.`;
 
-  const skillsByCategory = skills.reduce<
-    Record<string, typeof skills>
-  >((acc, skill) => {
-    const cat = skill.category || "General";
-    if (!acc[cat]) acc[cat] = [];
-    acc[cat].push(skill);
-    return acc;
-  }, {});
+  const skillsByCategory = (skills as Array<{ category?: string }>).reduce(
+    (acc: Record<string, typeof skills>, skill) => {
+      const cat = skill.category || "General";
+      if (!acc[cat]) acc[cat] = [];
+      acc[cat].push(skill as (typeof skills)[number]);
+      return acc;
+    },
+    {} as Record<string, typeof skills>
+  );
 
   return (
     <>
@@ -118,7 +119,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="space-y-6">
-              {bio.split("\n\n").map((paragraph, i) => (
+              {bio.split("\n\n").map((paragraph: string, i: number) => (
                 <p key={i} className="text-base leading-relaxed text-muted sm:text-lg">
                   {paragraph}
                 </p>

@@ -53,8 +53,8 @@ export default async function BlogPage() {
                       <div className="flex items-center gap-3 text-xs text-muted">
                         <span className="text-accent">{post.category}</span>
                         <span>·</span>
-                        <time dateTime={post.publishedAt.toISOString()}>
-                          {format(post.publishedAt, "MMM d, yyyy")}
+                        <time dateTime={new Date(post.publishedAt).toISOString()}>
+                          {format(new Date(post.publishedAt), "MMM d, yyyy")}
                         </time>
                       </div>
                       <h2 className="mt-3 text-lg font-semibold text-white group-hover:text-primary/90">

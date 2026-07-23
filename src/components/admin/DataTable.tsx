@@ -8,14 +8,14 @@ export type Column<T> = {
   className?: string;
 };
 
-type DataTableProps<T extends { id: string }> = {
+type DataTableProps<T extends Record<string, any> & { id: string }> = {
   columns: Column<T>[];
   data: T[];
   editHref: (item: T) => string;
   emptyMessage?: string;
 };
 
-export function DataTable<T extends { id: string }>({
+export function DataTable<T extends Record<string, any> & { id: string }>({
   columns,
   data,
   editHref,

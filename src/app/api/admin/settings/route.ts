@@ -31,8 +31,8 @@ export async function PUT(request: NextRequest) {
 
   const settings = await prisma.siteSettings.upsert({
     where: { id: "main" },
-    update: data as Parameters<typeof prisma.siteSettings.update>[0]["data"],
-    create: { id: "main", ...(data as Parameters<typeof prisma.siteSettings.create>[0]["data"]) },
+    update: data,
+    create: { id: "main", ...data },
   });
 
   return NextResponse.json(settings);
