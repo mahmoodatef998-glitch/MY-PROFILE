@@ -1,716 +1,129 @@
-# MY-PROFILE 
-You are a Senior UI/UX Designer, Brand Strategist, Full Stack Developer, and Creative Director.
+# ATEF SYSTEMS — Mahmoud Atef Portfolio
 
-Your task is to design and build a world-class personal portfolio website for a Digital Transformation Consultant.
+Premium digital transformation portfolio and admin CMS for **Mahmoud Atef**.
 
-The website should look premium, modern, luxurious, and comparable to agencies like Vercel, Linear, Framer, Stripe, Apple, Notion, and Webflow.
+Company-profile brand experience for websites, CRM, ERP, AI automation, and marketing systems.
 
-The website must NOT look like a freelancer portfolio.
+**Live (after merge / correct Vercel branch):** connect Production Branch to `main`
 
-It should look like a company profile mixed with a personal brand.
+---
 
-====================================================
+## About
 
-PERSONAL INFORMATION
+| | |
+| --- | --- |
+| **Name** | Mahmoud Atef |
+| **Brand** | ATEF SYSTEMS |
+| **Role** | Digital Transformation Consultant · Website & CRM Developer · ERP Solutions Consultant · Marketing Strategist |
+| **Location** | United Arab Emirates |
+| **Positioning** | I don't build websites. I build business systems. |
 
-Name:
-Mahmoud Atef
+---
 
-Title:
-Digital Transformation Consultant
-Website & CRM Developer
-ERP Solutions Consultant
-Marketing Strategist
+## Stack
 
-Location:
-United Arab Emirates
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion
+- **Backend:** Next.js API Routes, Prisma 7, SQLite (local)
+- **Auth:** JWT admin sessions (`jose` + `bcryptjs`)
+- **CMS:** Full admin panel for content + media library
 
-====================================================
+---
 
-MISSION
+## Quick start
 
-Help businesses transform digitally by creating modern websites, CRM systems, ERP solutions, AI automations, and high-performance marketing strategies.
+```bash
+npm install
+cp .env.example .env
+npx prisma migrate deploy
+npm run db:seed
+npm run dev
+```
 
-====================================================
+Open: [http://localhost:3000](http://localhost:3000)
 
-PERSONAL BRAND
+### Admin CMS
 
-I don't build websites.
+| | |
+| --- | --- |
+| URL | `/admin/login` |
+| Email | `admin@mahmoudatef.com` |
+| Password | `admin123` |
 
-I build business systems.
+Change the admin password before any public deployment.
 
-I don't create marketing campaigns.
+---
 
-I build scalable companies.
+## Environment
 
-I combine technology, operations, automation, and marketing into one digital ecosystem.
+```env
+DATABASE_URL="file:./prisma/dev.db"
+AUTH_SECRET="change-me-in-production"
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+```
 
-====================================================
+---
 
-TARGET CLIENTS
+## Scripts
 
-Construction Companies
+```bash
+npm run dev          # local development
+npm run build        # production build
+npm run start        # production server
+npm run lint         # ESLint
+npm run db:seed      # seed demo content + admin user
+npm run db:migrate   # prisma migrate dev
+npm run db:generate  # prisma generate
+```
 
-Manufacturing Companies
+---
 
-Electrical Companies
+## Site map
 
-Medical Companies
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/about` | About |
+| `/services` | Services |
+| `/projects` | Projects |
+| `/projects/[slug]` | Project details (gallery / videos / PDFs) |
+| `/case-studies` | Case studies |
+| `/tech-stack` | Tech stack |
+| `/clients` | Clients |
+| `/testimonials` | Testimonials |
+| `/process` | Process |
+| `/blog` | Insights |
+| `/contact` | Contact |
+| `/admin` | CMS dashboard |
 
-Real Estate Companies
+---
 
-Telecommunication Companies
+## Deploy on Vercel
 
-Marketing Agencies
+1. Merge this project into **`main`** (Production Branch must be `main`).
+2. In Vercel → Project Settings → Environment Variables, add:
+   - `AUTH_SECRET`
+   - `NEXT_PUBLIC_SITE_URL` (your Vercel domain)
+   - `DATABASE_URL` (see note below)
+3. Redeploy.
 
-Corporate Businesses
+### Important database note
 
-Startups
+SQLite + `better-sqlite3` works locally, but **is not reliable on Vercel Serverless**.
 
-====================================================
+For production on Vercel, use a hosted database (Neon / Supabase / Turso) and update Prisma accordingly.  
+Alternatively host on Railway / a VPS where the filesystem is persistent.
 
-DESIGN STYLE
+---
 
-Luxury
+## CMS capabilities
 
-Minimal
+- Projects, case studies, services, clients, testimonials, blog
+- Technologies, skills, experience, certificates
+- Media library: images, videos, PDF, Word, PowerPoint
+- Settings, SEO fields, contact messages, analytics placeholder
 
-Premium
+---
 
-Modern
+## License
 
-Dark Theme
-
-Glassmorphism
-
-Smooth animations
-
-Large typography
-
-Professional spacing
-
-Micro interactions
-
-Rounded cards
-
-High-end gradients
-
-Professional icons
-
-Apple + Stripe + Linear + Framer inspired
-
-====================================================
-
-COLOR PALETTE
-
-Primary
-#2563EB
-
-Secondary
-#0F172A
-
-Accent
-#06B6D4
-
-Background
-#020617
-
-Cards
-#111827
-
-Text
-#FFFFFF
-
-Gray
-#94A3B8
-
-====================================================
-
-FONT
-
-Inter
-
-or
-
-Plus Jakarta Sans
-
-====================================================
-
-WEBSITE STRUCTURE
-
-HOME
-
-ABOUT
-
-SERVICES
-
-PROJECTS
-
-CASE STUDIES
-
-TECH STACK
-
-CLIENTS
-
-TESTIMONIALS
-
-PROCESS
-
-BLOG
-
-CONTACT
-
-====================================================
-
-HOME SECTION
-
-Large Hero Section
-
-Professional headline
-
-Example:
-
-Building Powerful Digital Systems
-for Modern Businesses.
-
-Subheadline:
-
-I help companies increase sales, automate operations, and improve productivity through Websites, CRM Systems, ERP Solutions, and AI Automation.
-
-CTA Buttons
-
-View Projects
-
-Book Consultation
-
-Animated Background
-
-Floating dashboard elements
-
-CRM Screens
-
-ERP Charts
-
-Website Mockups
-
-====================================================
-
-ABOUT SECTION
-
-Professional biography
-
-Years of experience
-
-Business mindset
-
-Operations experience
-
-Marketing experience
-
-Digital transformation experience
-
-Timeline
-
-Education
-
-Certifications
-
-Professional values
-
-====================================================
-
-SERVICES
-
-Create premium service cards.
-
-1
-
-Corporate Websites
-
-Landing Pages
-
-Company Profiles
-
-E-commerce
-
-SEO Optimization
-
-Performance Optimization
-
-Responsive Design
-
-CMS
-
-====================================================
-
-2
-
-CRM Development
-
-Sales Pipeline
-
-Lead Management
-
-Quotation System
-
-Invoice System
-
-Task Management
-
-Attendance
-
-HR
-
-Commission System
-
-Reports
-
-Dashboard
-
-Role Permissions
-
-====================================================
-
-3
-
-ERP Solutions
-
-Inventory
-
-Purchase
-
-Manufacturing
-
-Accounting
-
-HR
-
-Payroll
-
-Warehouse
-
-Projects
-
-Maintenance
-
-Reports
-
-Odoo Integration
-
-====================================================
-
-4
-
-Marketing
-
-Meta Ads
-
-Google Ads
-
-TikTok Ads
-
-SEO
-
-Brand Strategy
-
-Content Marketing
-
-Lead Generation
-
-Funnels
-
-====================================================
-
-5
-
-AI Automation
-
-ChatGPT
-
-Claude AI
-
-Make.com
-
-n8n
-
-Workflow Automation
-
-WhatsApp Automation
-
-Email Automation
-
-AI Agents
-
-====================================================
-
-FEATURED PROJECTS
-
-Create beautiful project cards.
-
-Each project has:
-
-Cover Image
-
-Gallery
-
-Problem
-
-Solution
-
-Features
-
-Technology
-
-Business Results
-
-Timeline
-
-Client Industry
-
-Project Details Page
-
-====================================================
-
-Include projects like
-
-ATA CRM
-
-Website + CRM + Team Management
-
-Real Estate Platform
-
-Manufacturing ERP
-
-Marketing Agency Website
-
-Telecommunication Operations Dashboard
-
-Generator Management System
-
-Inventory Management
-
-Attendance System
-
-Quotation System
-
-====================================================
-
-CASE STUDIES
-
-Each case study should follow:
-
-Client Problem
-
-Business Analysis
-
-Solution
-
-Implementation
-
-Screenshots
-
-Business Impact
-
-Results
-
-====================================================
-
-TECH STACK
-
-Frontend
-
-React
-
-Next.js
-
-TypeScript
-
-Tailwind CSS
-
-Backend
-
-Node.js
-
-Express.js
-
-Prisma
-
-PostgreSQL
-
-Supabase
-
-Authentication
-
-Docker
-
-Cloud
-
-Railway
-
-Vercel
-
-Cloudflare
-
-GitHub
-
-AI
-
-OpenAI
-
-Claude
-
-Gemini
-
-Make.com
-
-n8n
-
-====================================================
-
-PROCESS
-
-Discovery
-
-Research
-
-Planning
-
-Wireframes
-
-UI Design
-
-Development
-
-Testing
-
-Deployment
-
-Support
-
-====================================================
-
-CLIENT TESTIMONIALS
-
-Premium cards
-
-Company logo
-
-Client photo
-
-Stars
-
-Review
-
-====================================================
-
-STATISTICS
-
-Projects Completed
-
-Happy Clients
-
-CRM Systems
-
-ERP Systems
-
-Marketing Campaigns
-
-Websites
-
-Years Experience
-
-====================================================
-
-BLOG
-
-Articles about
-
-CRM
-
-ERP
-
-Marketing
-
-AI
-
-Business Automation
-
-Digital Transformation
-
-====================================================
-
-CONTACT
-
-Professional contact section
-
-WhatsApp
-
-LinkedIn
-
-GitHub
-
-Email
-
-Book Consultation
-
-Google Maps
-
-====================================================
-
-ADMIN PANEL
-
-Create a full CMS dashboard.
-
-Admin Login
-
-Dashboard
-
-Projects
-
-Case Studies
-
-Gallery
-
-Certificates
-
-Clients
-
-Testimonials
-
-Services
-
-Skills
-
-Technologies
-
-Experience
-
-Blog
-
-Media Library
-
-Settings
-
-SEO
-
-Analytics
-
-====================================================
-
-MEDIA LIBRARY
-
-Allow uploading
-
-Images
-
-Videos
-
-PDF
-
-Documents
-
-PowerPoint
-
-Word
-
-Certificates
-
-====================================================
-
-PROJECT PAGE
-
-Each project should support
-
-Unlimited images
-
-Unlimited videos
-
-PDF attachment
-
-Business description
-
-Technology stack
-
-Features
-
-Results
-
-Gallery
-
-====================================================
-
-ANIMATIONS
-
-Framer Motion
-
-Smooth page transitions
-
-Scroll animations
-
-Counter animations
-
-Hover effects
-
-Parallax
-
-Glass effects
-
-Loading animations
-
-====================================================
-
-SEO
-
-Dynamic Meta Tags
-
-Open Graph
-
-Twitter Cards
-
-Schema Markup
-
-Sitemap
-
-Robots
-
-Structured Data
-
-====================================================
-
-PERFORMANCE
-
-95+ Lighthouse Score
-
-Lazy Loading
-
-Image Optimization
-
-Code Splitting
-
-Fast Navigation
-
-====================================================
-
-RESPONSIVE
-
-Desktop
-
-Laptop
-
-Tablet
-
-Mobile
-
-====================================================
-
-FINAL GOAL
-
-The final website should make visitors feel they are looking at a premium digital transformation company rather than an individual freelancer.
-
-Every section should communicate professionalism, trust, scalability, innovation, and business value.
-
-The portfolio should be designed to impress CEOs, Operations Managers, Business Owners, and Enterprise Clients.
-
-Every project must support uploading screenshots, dashboards, reports, videos, and PDFs.
-
-The overall experience should be elegant, premium, modern, and world-class.
+Private portfolio project for Mahmoud Atef.
