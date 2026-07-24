@@ -186,11 +186,43 @@ body {
   animation-play-state: paused;
 }
 
+.ticker-track {
+  animation: marquee-scroll 22s linear infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(24px, -28px);
+  }
+}
+
+.animate-drift {
+  animation: drift 13s ease-in-out infinite;
+}
+
+.animate-drift-slow {
+  animation: drift 19s ease-in-out infinite;
+}
+
+.animate-pulse-drift {
+  animation:
+    pulse-soft 4s ease-in-out infinite,
+    drift 13s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .animate-float-slow,
   .animate-pulse-soft,
-  .marquee-track {
+  .animate-drift,
+  .animate-drift-slow,
+  .animate-pulse-drift,
+  .marquee-track,
+  .ticker-track {
     animation: none;
   }
 }

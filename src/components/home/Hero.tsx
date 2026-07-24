@@ -4,7 +4,24 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { SITE } from "@/lib/constants";
+
+const wordContainer = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.09, delayChildren: 0.1 },
+  },
+};
+
+const word = {
+  hidden: { opacity: 0, y: "100%" },
+  show: {
+    opacity: 1,
+    y: "0%",
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
 
 const floatingCards = [
   {
@@ -40,8 +57,8 @@ export function Hero({
     <section className="relative isolate overflow-hidden pt-28 lg:pt-32">
       <div className="absolute inset-0 hero-glow" />
       <div className="absolute inset-0 grid-bg opacity-60" />
-      <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-primary/20 blur-[100px] animate-pulse-soft" />
-      <div className="absolute -right-16 bottom-10 h-80 w-80 rounded-full bg-accent/10 blur-[110px]" />
+      <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-primary/25 blur-[100px] animate-pulse-drift" />
+      <div className="absolute -right-16 bottom-10 h-80 w-80 rounded-full bg-accent/15 blur-[110px] animate-drift-slow" />
 
       <div className="container-wide relative pb-20 lg:pb-28">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
@@ -57,20 +74,31 @@ export function Hero({
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.08 }}
-              className="mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl xl:text-[4.25rem] xl:leading-[1.05]"
+              variants={wordContainer}
+              initial="hidden"
+              animate="show"
+              className="mt-6 max-w-3xl text-5xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl xl:text-[5rem] xl:leading-[1.02]"
             >
-              {lines.map((line, i) => (
-                <span key={i} className="block">
-                  {i === lines.length - 1 ? (
-                    <span className="gradient-text-brand">{line}</span>
-                  ) : (
-                    line
-                  )}
-                </span>
-              ))}
+              {lines.map((line, i) => {
+                const isAccent = i === lines.length - 1;
+                return (
+                  <span key={i} className="block overflow-hidden pb-1">
+                    {line.split(" ").map((w, wi) => (
+                      <motion.span
+                        key={wi}
+                        variants={word}
+                        className={
+                          isAccent
+                            ? "gradient-text-brand mr-[0.28em] inline-block"
+                            : "mr-[0.28em] inline-block"
+                        }
+                      >
+                        {w}
+                      </motion.span>
+                    ))}
+                  </span>
+                );
+              })}
             </motion.h1>
 
             <motion.p
@@ -86,12 +114,14 @@ export function Hero({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.28 }}
-              className="mt-8 flex flex-wrap gap-3"
+              className="mt-8 flex flex-wrap items-center gap-3"
             >
-              <ButtonLink href="/projects" size="lg">
-                View Projects
-                <ArrowRight className="h-4 w-4" />
-              </ButtonLink>
+              <Magnetic>
+                <ButtonLink href="/projects" size="lg">
+                  View Projects
+                  <ArrowRight className="h-4 w-4" />
+                </ButtonLink>
+              </Magnetic>
               <ButtonLink href="/contact" variant="secondary" size="lg">
                 Book Consultation
                 <ArrowUpRight className="h-4 w-4" />

@@ -7,6 +7,7 @@ import {
   ProjectGrid,
   ServiceCard,
 } from "@/components/sections/Cards";
+import { TickerBand } from "@/components/sections/TickerBand";
 import { StatsStrip } from "@/components/sections/StatsStrip";
 import {
   ClientsMarquee,
@@ -57,6 +58,8 @@ export default async function HomePage() {
         headline={settings.heroHeadline}
         subheadline={settings.heroSubheadline}
       />
+
+      <TickerBand />
 
       <BrandStatement />
 

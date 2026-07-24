@@ -102,11 +102,12 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+        <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+          <span className="h-[2px] w-6 bg-accent" />
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+      <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
         {title}
       </h2>
       {description ? (

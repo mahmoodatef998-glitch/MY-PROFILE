@@ -20,24 +20,27 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group block overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]"
+      className="group relative block overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-500 hover:-translate-y-2 hover:border-primary/40 hover:shadow-[0_28px_70px_rgba(37,99,235,0.18)]"
     >
+      <span className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-gradient-to-r from-primary to-accent transition-transform duration-500 group-hover:scale-x-100" />
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={project.coverImage || "/images/projects/ata-crm.svg"}
           alt={project.title}
           fill
-          className="object-cover transition duration-700 group-hover:scale-105"
+          className="object-cover transition duration-700 group-hover:scale-110"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-primary/0 transition-colors duration-500 group-hover:bg-primary/10" />
         {project.category ? (
           <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-foreground shadow-sm backdrop-blur">
             {project.category}
           </span>
         ) : null}
-        <div className="absolute right-4 top-4 rounded-full bg-black/40 p-2 text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
-          <ArrowUpRight className="h-4 w-4" />
+        <div className="absolute right-4 top-4 flex translate-y-1 items-center gap-1 rounded-full bg-black/50 px-3 py-2 text-xs font-medium text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          View project
+          <ArrowUpRight className="h-3.5 w-3.5" />
         </div>
       </div>
       <div className="p-6">
